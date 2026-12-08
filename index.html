@@ -1,265 +1,1423 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clicca i gattini</title>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Satisfy&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Regola Universale: Essenziale per il responsive design */
-        * {
-            box-sizing: border-box; 
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calendario dell'Avvento • Natale Per Te</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140507;
+      --bg-card-top: #3a1116;
+      --bg-card-bottom: #1b080b;
+      --gold: #d4a656;
+      --gold-light: #f5d898;
+      --gold-dark: #9c7228;
+      --crimson: #8f141e;
+      --red-badge: #471218;
+      --text-main: #fdf7f2;
+      --text-muted: #dcc8c0;
+      --border-gold: rgba(212, 166, 86, 0.48);
+    }
 
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 0;
-            padding: 0;
-            background-color: #DFDDF2;
-            height: 100vh;
-            width: 100vw;
-            overflow: hidden; 
-        }
-        
-        /* Stile per tutte le sezioni */
-        .sezione {
-            min-height: 100vh;
-            width: 100vw;
-            position: absolute; 
-            top: 0;
-            left: 0;
-            display: none; 
-            flex-direction: column; 
-            justify-content: center;
-            align-items: center;
-            background-color: #DFDDF2;
-            z-index: 10;
-        }
-        
-        /* La sezione attiva viene mostrata */
-        .sezione.attiva {
-            display: flex;
-        }
-        
-        /* -------------------------------------- */
-        /* PAGINA INIZIALE */
-        /* -------------------------------------- */
-        #pagina-iniziale h1 {
-            font-size: clamp(2em, 8vw, 2.5em);
-            font-family: 'Pacifico', cursive;
-            color: #E5A8B1;
-            margin-bottom: 5vh; 
-        }
-        #pagina-iniziale img {
-            width: clamp(180px, 60vw, 220px); 
-            border-radius: 10px; /* Ritorna quadrato per il gattino iniziale */
-            box-shadow: 0 0 0 3px #F6B6C6; 
-            transition: all 0.3s ease;
-        }
-        #pagina-iniziale img:hover {
-            box-shadow: 0 0 15px 5px #F6B6C6; 
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* -------------------------------------- */
-        /* PAGINA INTERMEZZO "GOOD GIRL" */
-        /* -------------------------------------- */
-        #pagina-finale {
-            background-color: #B0B0B2; 
-        }
-        #pagina-finale .contenuto {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        #pagina-finale h2 {
-            font-family: 'Satisfy', cursive; 
-            font-size: clamp(3em, 12vw, 5em); 
-            color: #CE9C9D; 
-            text-shadow: 2px 2px 5px rgba(0,0,0,0.3); 
-            margin-bottom: 50px; 
-        }
-        #pagina-finale .avanti-btn {
-            font-size: 4em; 
-            cursor: pointer;
-            z-index: 20;
-            transition: transform 0.1s ease;
-        }
-        #pagina-finale .avanti-btn:active {
-            transform: scale(0.9);
-        }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #441319 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-        /* -------------------------------------- */
-        /* PAGINA EMOJI (Galleria Animali) */
-        /* -------------------------------------- */
-        #pagina-emoji img {
-            width: 120px; /* Immagini più piccole */
-            height: 120px; /* Altezza fissa per il cerchio */
-            object-fit: cover; /* Assicura che l'immagine riempia il cerchio */
-            border-radius: 50%; /* Cerchio */
-            box-shadow: 0 0 0 3px #F6B6C6; 
-            margin: 15px; /* Spazio tra i pulsanti */
-        }
-        #pagina-emoji img:hover {
-            box-shadow: 0 0 15px 5px #F6B6C6; 
-        }
+    /* Strisce dorate decorative laterali */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      pointer-events: none;
+      z-index: 3;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--gold) 0px,
+        var(--gold-light) 14px,
+        var(--gold-dark) 22px,
+        transparent 22px,
+        transparent 34px
+      );
+      opacity: 0.42;
+    }
 
+    body::before {
+      left: 6px;
+    }
 
-        /* -------------------------------------- */
-        /* PAGINE MESSAGGIO (Riccio, Pipistrello, Gatto) */
-        /* -------------------------------------- */
-        .contenitore-messaggio {
-            width: 90vw;
-            max-width: 500px;
-            padding: 20px;
-            border-radius: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between; /* Spazia gli elementi */
-            min-height: 80vh;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            position: relative; /* Per posizionare l'immagine in basso a destra */
-            overflow: hidden; /* Nasconde l'immagine se esce */
-        }
+    body::after {
+      right: 6px;
+    }
 
-        /* Titoli dei Messaggi (nuovi colori e font più leggibile) */
-        .contenitore-messaggio h1 {
-            font-family: 'Pacifico', cursive; /* Mantiene Pacifico per coerenza sui titoli */
-            font-size: clamp(1.8em, 6vw, 2.2em);
-            text-transform: uppercase;
-            margin-top: 10px; /* Meno margine sopra */
-            margin-bottom: 10px; /* Meno margine sotto */
-            color: #7a7a7a; /* Un grigio scuro, sta bene con tutti i colori pastello */
-            z-index: 2; /* Per essere sopra l'immagine se si sovrappongono */
-        }
-        
-        /* Paragrafo del Messaggio */
-        .contenitore-messaggio p {
-            font-family: Arial, sans-serif; /* Metti un font standard per la leggibilità del testo lungo */
-            font-size: clamp(1em, 3.5vw, 1.2em);
-            margin: 15px 0;
-            padding: 0 15px;
-            line-height: 1.5;
-            text-align: center;
-            z-index: 2;
-        }
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
 
-        /* ✨ NUOVO STILE: Immagine nella pagina Messaggio (VERDE) ✨ */
-        .contenitore-messaggio .img-sfondo-messaggio {
-            position: absolute;
-            bottom: 10px; /* Basso */
-            right: 10px; /* Destra */
-            width: 80px; /* Più piccola */
-            height: 80px;
-            border-radius: 50%; /* Tonda */
-            object-fit: cover;
-            opacity: 0.7; /* Leggermente trasparente */
-            box-shadow: none; /* Nessun neon su questa */
-            z-index: 1; /* Sotto il testo e il pulsante */
-        }
+    #snow-canvas.off {
+      opacity: 0;
+    }
 
-        /* Pulsante Ritorno */
-        .pulsante-ritorno {
-            font-size: 1.5em; 
-            padding: 10px 20px;
-            cursor: pointer;
-            background-color: #E5A8B1; 
-            color: white; 
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 0 0 3px #F6B6C6; 
-            transition: background-color 0.3s, box-shadow 0.3s ease;
-            margin-top: 20px;
-            z-index: 2;
-        }
-        .pulsante-ritorno:hover {
-            background-color: #d1979d; 
-            box-shadow: 0 0 15px 5px #F6B6C6; 
-        }
+    .app {
+      position: relative;
+      z-index: 5;
+      height: 100dvh;
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px 18px;
+    }
 
-        /* -------------------------------------- */
-        /* STILI SPECIFICI PER GLI ANIMALI (COLORI)*/
-        /* -------------------------------------- */
+    /* Header con striscia dorata a motivi natalizi */
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
 
-        /* RICCIO */
-        #messaggio1 .contenitore-messaggio { background-color: #F5E8C7; }
-        #messaggio1 h1 { color: #8B7A60; } /* Titolo Riccio più scuro */
-        #messaggio1 p { color: #A09070; } /* Testo Riccio più scuro */
-        #messaggio1 .pulsante-ritorno { background-color: #E5A8B1; } 
+    .festive-ribbon {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold-light) 0px,
+        var(--gold) 12px,
+        var(--crimson) 12px,
+        var(--crimson) 18px,
+        var(--gold-dark) 18px,
+        var(--gold-dark) 26px
+      );
+      box-shadow: 0 0 12px rgba(212, 166, 86, 0.35);
+    }
 
-        /* PIPISTRELLO */
-        #messaggio2 .contenitore-messaggio { background-color: #D7BDE2; }
-        #messaggio2 h1 { color: #7B688A; } /* Titolo Pipistrello più scuro */
-        #messaggio2 p { color: #8F8AA8; } /* Testo Pipistrello più scuro */
-        #messaggio2 .pulsante-ritorno { background-color: #E5A8B1; } 
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
 
-        /* GATTO */
-        #messaggio3 .contenitore-messaggio { background-color: #FFF8DC; }
-        #messaggio3 h1 { color: #A08050; } /* Titolo Gatto più scuro */
-        #messaggio3 p { color: #B59560; } /* Testo Gatto più scuro */
-        #messaggio3 .pulsante-ritorno { background-color: #E5A8B1; } 
-    </style>
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(42, 12, 16, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Card principale con doppia cornice dorata e strisce */
+    .card-viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .slide-card {
+      position: relative;
+      width: 100%;
+      background:
+        linear-gradient(170deg, rgba(66, 20, 26, 0.94) 0%, rgba(30, 9, 12, 0.97) 58%, rgba(20, 7, 9, 0.99) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 4px rgba(212, 166, 86, 0.11),
+        inset 0 0 0 5px rgba(212, 166, 86, 0.28);
+      overflow-y: auto;
+      animation: fadeSlide 0.26s ease;
+    }
+
+    .slide-card::before,
+    .slide-card::after {
+      content: "";
+      position: sticky;
+      left: 0;
+      right: 0;
+      height: 3px;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 6px,
+        var(--gold) 6px,
+        var(--gold-light) 18px,
+        var(--gold) 24px
+      );
+      opacity: 0.75;
+    }
+
+    .slide-card::before {
+      top: -22px;
+      margin-bottom: 12px;
+    }
+
+    .slide-card::after {
+      bottom: -18px;
+      margin-top: 12px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(7px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: linear-gradient(135deg, #57141c, #380b10);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .slide-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      line-height: 1.12;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .divider::before {
+      content: "";
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      border-radius: 2px;
+    }
+
+    .divider::after {
+      content: "✦";
+      color: var(--gold-light);
+      font-size: 0.85rem;
+    }
+
+    .slide-text {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .quote-box {
+      background: rgba(212, 166, 86, 0.07);
+      border: 1px solid rgba(212, 166, 86, 0.35);
+      border-left: 4px solid var(--gold-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-style: italic;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #1b0709;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid var(--gold-light);
+      border-radius: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(212, 166, 86, 0.28);
+      transition: transform 0.15s ease;
+      margin-top: 6px;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .interactive-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 166, 86, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      background: rgba(34, 11, 14, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quiz-option:active {
+      transform: scale(0.98);
+      border-color: var(--gold-light);
+      background: rgba(212, 166, 86, 0.16);
+    }
+
+    .quiz-option span.send-tag {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .kiss-display {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 6px 0 10px;
+    }
+
+    /* Gatto ritagliato posizionato in basso a destra nella slide (+ eventuali emoji interattive accanto) */
+    .bottom-right-cat-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .secret-emoji-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(87, 20, 28, 0.95), rgba(34, 10, 14, 0.98));
+      border: 1.5px solid var(--gold);
+      color: var(--text-main);
+      font-size: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 12px rgba(212, 166, 86, 0.25);
+      transition: transform 0.15s ease;
+      animation: gentlePulse 2.4s infinite ease-in-out;
+    }
+
+    .secret-emoji-btn:active {
+      transform: scale(0.9);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .bottom-right-cat {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid var(--gold-light);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.5),
+        0 0 0 3px rgba(212, 166, 86, 0.22);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      margin-top: auto;
+      border-top: 1px solid rgba(212, 166, 86, 0.24);
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    /* Navigazione inferiore */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .nav-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(42, 12, 16, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-circle:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .dots-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    /* Modali (Mappa, Minigioco Gatti, Finestra Luna, Finestra Tramonti) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 3, 5, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(170deg, #42141a 0%, #190608 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 3px rgba(212, 166, 86, 0.14);
+    }
+
+    .modal-ribbon {
+      height: 4px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--crimson), var(--gold-light), var(--gold-dark));
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background-color: #fff;
+      background-image: url('IMG_4385.jpeg');
+      background-size: 500% 500%;
+      background-repeat: no-repeat;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(245, 216, 152, 0.35);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.93);
+    }
+
+    .cat-btn.today {
+      border: 2.5px solid var(--gold-light);
+      box-shadow: 0 0 14px rgba(245, 216, 152, 0.75);
+    }
+
+    .cat-btn.locked::after {
+      content: "🔒";
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 6, 8, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .back-cover-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(212, 166, 86, 0.08);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Minigioco Acchiappa il gatto nella modale */
+    .catch-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .catch-arena {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at center, rgba(143, 20, 30, 0.34), rgba(20, 6, 8, 0.92));
+      overflow: hidden;
+      margin-bottom: 10px;
+      touch-action: manipulation;
+    }
+
+    .catch-target {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      background: rgba(42, 12, 16, 0.92);
+      font-size: 2.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: top 0.14s ease, left 0.14s ease, transform 0.1s ease;
+    }
+
+    .catch-target:active {
+      transform: scale(0.84);
+    }
+
+    .catch-result {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      min-height: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* Finestre modali Luna e Tramonti */
+    .moon-photo {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold-light);
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .sunset-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sunset-nav-btn {
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: rgba(212, 166, 86, 0.12);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sunset-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .moon-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      line-height: 1.45;
+      font-style: italic;
+      text-align: center;
+      color: var(--text-main);
+      background: rgba(212, 166, 86, 0.08);
+      border: 1px solid rgba(212, 166, 86, 0.35);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+    }
+
+    .locked-screen {
+      text-align: center;
+      padding: 24px 10px;
+    }
+
+    .locked-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
-    
-    <div id="pagina-iniziale" class="sezione attiva">
-        <h1>Clicca i gattini</h1>
-        <img src="gattini.jpg" alt="Gattino" class="pulsante" onclick="mostraSezione('pagina-finale')">
-    </div>
 
-    <div id="pagina-finale" class="sezione">
-        <div class="contenuto">
-            <h2>Good Girl</h2>
-            <span class="avanti-btn" onclick="mostraSezione('pagina-emoji')">➡️</span>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="app">
+    <div class="top-bar">
+      <div class="festive-ribbon"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="top-controls">
+        <div class="pill-group">
+          <button class="pill-btn" id="open-map-btn">Tutti i giorni</button>
+          <button class="pill-btn" id="today-btn">Oggi</button>
+          <button class="pill-btn" id="snow-btn">Neve: ON</button>
         </div>
+      </div>
     </div>
 
-    <div id="pagina-emoji" class="sezione">
-        <img src="riccio.JPG" alt="Riccio" class="pulsante" onclick="mostraSezione('messaggio1')">
-        <img src="pipistrello.PNG" alt="Pipistrello" class="pulsante" onclick="mostraSezione('messaggio2')">
-        <img src="gatto.JPG" alt="Gatto" class="pulsante" onclick="mostraSezione('messaggio3')">
-    </div>
+    <div class="card-viewport" id="card-viewport"></div>
 
-    <div id="messaggio1" class="sezione">
-        <div class="contenitore-messaggio">
-            <h1>Messaggio Riccio</h1>
-            <p>Per te, che come un riccio ti chiudi per proteggerti dal mondo, sappi che la tua solitudine nasconde un cuore prezioso, pronto a fiorire quando troverai chi merita di vedere la tua luce.</p>
-            <img src="riccio.JPG" alt="Riccio" class="img-sfondo-messaggio">
-            <button class="pulsante-ritorno" onclick="mostraSezione('pagina-emoji')">Torna Indietro 😻</button>
-        </div>
+    <div class="bottom-nav">
+      <button class="nav-circle" id="prev-btn" aria-label="Precedente">←</button>
+      <div class="dots-bar" id="dots-bar"></div>
+      <button class="nav-circle" id="next-btn" aria-label="Successivo">→</button>
     </div>
+  </div>
 
-    <div id="messaggio2" class="sezione">
-        <div class="contenitore-messaggio">
-            <h1>Messaggio Pipistrello</h1>
-            <p>A te, che come un pipistrello voli sicuro nel buio, il tuo coraggio illumina anche le notti più scure, e il tuo spirito libero è un canto d’amore per chi sa ascoltarti.</p>
-            <img src="pipistrello.PNG" alt="Pipistrello" class="img-sfondo-messaggio">
-            <button class="pulsante-ritorno" onclick="mostraSezione('pagina-emoji')">Torna Indietro 😻</button>
-        </div>
+  <!-- Modale Mappa dei 24 Giorni -->
+  <div class="modal-overlay" id="map-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🎄 Mappa dei 24 Giorni</h2>
+        <button class="close-btn" id="close-map-btn">✕</button>
+      </div>
+      <div class="cats-grid" id="cats-grid"></div>
+      <button class="back-cover-btn" id="back-cover-btn">Torna alla Copertina</button>
     </div>
+  </div>
 
-    <div id="messaggio3" class="sezione">
-        <div class="contenitore-messaggio">
-            <h1>Messaggio Gatto</h1>
-            <p>A te, che come un gatto cammini fiero nella tua indipendenza, il tuo mistero è un dono: ogni tuo passo silenzioso lascia un’impronta d’amore nel cuore di chi ti segue.</p>
-            <img src="gatto.JPG" alt="Gatto" class="img-sfondo-messaggio">
-            <button class="pulsante-ritorno" onclick="mostraSezione('pagina-emoji')">Torna Indietro 😻</button>
-        </div>
+  <!-- Modale Minigioco Acchiappa il Gatto (Giorno 11) -->
+  <div class="modal-overlay" id="catch-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🐾 Acchiappa il gatto</h2>
+        <button class="close-btn" id="close-catch-btn">✕</button>
+      </div>
+      <p class="slide-text" style="margin-bottom:10px;font-size:0.9rem;">
+        Hai 15 secondi per prendere più gatti possibile mentre 🐈‍⬛ e 🐈 si danno il turno!
+      </p>
+      <div class="catch-hud">
+        <span id="catch-score">Punti: 0</span>
+        <span id="catch-time">Tempo: 15s</span>
+      </div>
+      <div class="catch-arena" id="catch-arena">
+        <div id="catch-target" class="catch-target" style="top:88px;left:135px;display:none;">🐈‍⬛</div>
+      </div>
+      <div class="catch-result" id="catch-result"></div>
+      <button class="action-btn" id="catch-start-btn" onclick="startCatchGame()">Avvia minigioco 🐾</button>
     </div>
+  </div>
 
-    <script>
-        // Funzione per mostrare una sezione e nascondere le altre
-        function mostraSezione(id) {
-            console.log("Cliccato, mostrando sezione: " + id);
-            // Nascondi tutte le sezioni
-            document.querySelectorAll('.sezione').forEach(sezione => {
-                sezione.classList.remove('attiva');
-            });
-            // Mostra la sezione desiderata
-            document.getElementById(id).classList.add('attiva');
+  <!-- Modale della Luna (Giorno 18) -->
+  <div class="modal-overlay" id="moon-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🌕 Sotto la stessa luce</h2>
+        <button class="close-btn" id="close-moon-btn">✕</button>
+      </div>
+      <img class="moon-photo" src="luna.JPG" alt="Luna" />
+      <div class="moon-quote">
+        «se ti manco guarda la luna la starò guardando anche io perché mi piace pensare di essere uniti dalla stessa luce»
+      </div>
+      <button class="back-cover-btn" id="close-moon-bottom-btn">Chiudi</button>
+    </div>
+  </div>
+
+  <!-- Modale dei Tramonti (Giorno 21) -->
+  <div class="modal-overlay" id="sunset-modal">
+    <div class="modal-card">
+      <div class="modal-ribbon"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">🌅 Sempre nei miei pensieri</h2>
+        <button class="close-btn" id="close-sunset-btn">✕</button>
+      </div>
+      <img class="moon-photo" id="sunset-photo" src="tramonto1.jpg" alt="Tramonto" />
+      <div class="sunset-controls">
+        <button class="sunset-nav-btn" onclick="changeSunset(-1)">← Foto</button>
+        <span class="sunset-counter" id="sunset-counter">1 / 2</span>
+        <button class="sunset-nav-btn" onclick="changeSunset(1)">Foto →</button>
+      </div>
+      <div class="moon-quote">
+        «Ci sono momenti in cui il pensiero va subito a te: ogni volta che guardo questi tramonti, ci sei sempre tu nella mia testa.»
+      </div>
+      <button class="back-cover-btn" id="close-sunset-bottom-btn">Chiudi</button>
+    </div>
+  </div>
+
+  <script>
+    const PREVIEW_MODE = true;
+    const WHATSAPP_NUMBER = "393518209903";
+    const CATCH_GAME_DAY = 11;
+    const MOON_DAY = 18;
+    const SUNSET_DAY = 21;
+
+    // Foto tramonti compatibili con tutti i browser (.jpg / .JPG)
+    const sunsetPhotos = ["tramonto1.jpg", "tramonto4.JPG"];
+    let sunsetIndex = 0;
+
+    function getWhatsAppLink(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+    }
+
+    // Tutti i 24 gatti (gatto1.jpg .. gatto24.jpg) in ordine casuale senza ripetizioni
+    const randomCatFiles = (() => {
+      const files = Array.from({ length: 24 }, (_, i) => `gatto${i + 1}.jpg`);
+      for (let i = files.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [files[i], files[j]] = [files[j], files[i]];
+      }
+      return files;
+    })();
+
+    const slides = [
+      {
+        day: 0,
+        badge: "🎄 DICEMBRE • PER TE",
+        title: "24 piccoli motivi per sorridere insieme",
+        text: "Di solito a dicembre si regalano i soliti calendari pieni di cioccolatini, ma io volevo farti qualcosa di diverso: un pensiero solo tuo, fatto per ricordarti ogni giorno quanto sei speciale, quanto sei forte e quanto ci tengo a te.",
+        extraHTML: `
+          <button class="action-btn" onclick="goToSlide(1)">Inizia dal Giorno 1 ✦</button>
+        `
+      },
+      {
+        day: 1,
+        badge: "❄️ 1 DICEMBRE • INIZIO",
+        title: "Il primo giorno del nostro dicembre",
+        text: "Non servono grandi frasi per iniziare: volevo solo che ogni giorno avesse un pensiero dedicato a te, per farti sentire sempre accompagnata e pensata.",
+        quote: "«Le cose più belle non sono quelle che si comprano, ma quelle che ti fanno sentire al sicuro anche a distanza.»"
+      },
+      {
+        day: 2,
+        badge: "🎁 2 DICEMBRE • GIOCO",
+        title: "A quale sto pensando?",
+        text: "Ci sono tante canzoni che mi fanno venire in mente te, ma sono troppe da dedicare tutte: perciò lascio scegliere a te a quale sto pensando adesso.",
+        extraHTML: `
+          <a class="action-btn" href="${getWhatsAppLink('Ho indovinato per il Giorno 2! Secondo me è: ')}" target="_blank" rel="noopener">
+            Indovina 💬
+          </a>
+        `
+      },
+      {
+        day: 3,
+        badge: "✨ 3 DICEMBRE • LA TUA FORZA",
+        title: "Ammiro la donna che sei",
+        text: "Una delle cose che più mi colpisce di te è la tua forza: il modo in cui affronti le giornate, tieni testa a tutto e resti sempre te stessa, anche quando le cose si fanno pesanti."
+      },
+      {
+        day: 4,
+        badge: "🎟️ 4 DICEMBRE • BUONO REGALO",
+        title: "Un desiderio a tua scelta",
+        text: "Oggi niente regole: hai appena sbloccato un buono valido per un'uscita o una serata organizzata interamente come vuoi tu quando verrai.",
+        extraHTML: `
+          <div class="interactive-box">
+            <strong>🎁 Coupon Natalizio #01</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Valido appena sarai qui: scegli tu cosa fare e dove andare.</span>
+          </div>
+        `
+      },
+      {
+        day: 5,
+        badge: "🎄 5 DICEMBRE • PICCOLO QUIZ",
+        title: "I posti dove frequento più spesso",
+        text: "Tocca la tua risposta e inviamela direttamente su WhatsApp:",
+        extraHTML: `
+          <div class="interactive-box">
+            <a class="quiz-option" href="${getWhatsAppLink('Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Bagno')}" target="_blank" rel="noopener">
+              <span>Bagno</span>
+              <span class="send-tag">Invia 💬</span>
+            </a>
+            <a class="quiz-option" href="${getWhatsAppLink('Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Lidl')}" target="_blank" rel="noopener">
+              <span>Lidl</span>
+              <span class="send-tag">Invia 💬</span>
+            </a>
+            <a class="quiz-option" href="${getWhatsAppLink('Quiz Giorno 5 — Secondo me il posto dove frequenti più spesso è: Dentro la tua testa')}" target="_blank" rel="noopener">
+              <span>Dentro la tua testa</span>
+              <span class="send-tag">Invia 💬</span>
+            </a>
+          </div>
+        `
+      },
+      {
+        day: 6,
+        badge: "❄️ 6 DICEMBRE • PRESENZA",
+        title: "Io ci sono sempre per te",
+        text: "Qualunque giornata storta tu possa avere, ricordati che non devi portare tutto da sola: io ci sono sempre, pronto ad ascoltarti, sostenerti e farti tornare il sorriso."
+      },
+      {
+        day: 7,
+        badge: "💋 7 DICEMBRE • RICARICA",
+        title: "Contatore di baci",
+        text: "Tocca il pulsante qui sotto per accumulare i baci che ti devo appena ci vediamo.",
+        extraHTML: `
+          <div class="interactive-box">
+            <div class="kiss-display" id="kiss-count">0 💋</div>
+            <button class="action-btn" onclick="addKiss()">Aggiungi un bacio</button>
+          </div>
+        `
+      },
+      {
+        day: 8,
+        badge: "✨ 8 DICEMBRE • VALORE",
+        title: "Non sottovalutarti mai",
+        text: "Sei una donna forte, intelligente e capace di superare qualsiasi ostacolo. Anche nei momenti in cui dubiti di te stessa, io vedo perfettamente quanto vali."
+      },
+      {
+        day: 9,
+        badge: "🎄 9 DICEMBRE • PROMESSA",
+        title: "Sempre dalla tua parte",
+        text: "Qualsiasi cosa succeda, io resto al tuo fianco. Faccio il tifo per te in ogni tuo passo e non smetterò mai di esserci quando avrai bisogno di me."
+      },
+      {
+        day: 10,
+        badge: "🍫 10 DICEMBRE • BUONO DOLCE",
+        title: "Pausa golosa",
+        text: "Quando sarai qui hai diritto a una merenda, una cioccolata calda o il tuo dolce preferito offerto da me.",
+        extraHTML: `
+          <div class="interactive-box">
+            <strong>🍬 Coupon Natalizio #02</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Pronto da riscattare appena arrivi: scegli tu dove e quando.</span>
+          </div>
+        `
+      },
+      {
+        day: 11,
+        badge: "❄️ 11 DICEMBRE • DETTAGLI",
+        title: "Le piccole cose che contano",
+        text: "Sono i messaggi improvvisi, la tua voce, le risate per niente e la complicità che abbiamo a rendere unico ogni singolo giorno con te."
+      },
+      {
+        day: 12,
+        badge: "🎄 12 DICEMBRE • METÀ STRADA",
+        title: "Siamo a metà del viaggio",
+        text: "Dodici giorni passati insieme, e ogni giorno sono ancora più convinto di quanto sia bello averti nella mia vita."
+      },
+      {
+        day: 13,
+        badge: "✨ 13 DICEMBRE • COMPLICITÀ",
+        title: "Io e te",
+        text: "Con te mi sento nel posto giusto senza bisogno di fingere nulla. Basta una tua parola o un tuo sguardo per cambiare in meglio tutta la giornata."
+      },
+      {
+        day: 14,
+        badge: "📸 14 DICEMBRE • SFIDA",
+        title: "Mandami una foto adesso",
+        text: "La sfida di oggi è semplice: mandami su WhatsApp un selfie o una foto di quello che stai facendo in questo momento.",
+        extraHTML: `
+          <a class="action-btn" href="${getWhatsAppLink('Ecco la mia foto per la sfida del Giorno 14!')}" target="_blank" rel="noopener">
+            Invia su WhatsApp 📸
+          </a>
+        `
+      },
+      {
+        day: 15,
+        badge: "❄️ 15 DICEMBRE • CALORE",
+        title: "Un abbraccio che sistema tutto",
+        text: "Quando sarai qui ti darò uno di quegli abbracci lunghi in cui spariscono tutti i pensieri e resta solo la pace di stare insieme."
+      },
+      {
+        day: 16,
+        badge: "🎄 16 DICEMBRE • ORGOGLIO",
+        title: "Fiero di te",
+        text: "Sono davvero fiero della persona che sei: della tua sensibilità, del tuo carattere e della determinazione con cui vai avanti ogni giorno."
+      },
+      {
+        day: 17,
+        badge: "✨ 17 DICEMBRE • BUONO PROGRAMMA",
+        title: "Giornata o serata a modo tuo",
+        text: "Quando verrai ci organizziamo come preferisci tu: un giro, un locale, qualcosa di buono o un programma scelto interamente da te.",
+        extraHTML: `
+          <div class="interactive-box">
+            <strong>🎄 Coupon Natalizio #03</strong><br>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Nessun veto: decidi tu il programma.</span>
+          </div>
+        `
+      },
+      {
+        day: 18,
+        badge: "✨ 18 DICEMBRE • SOTTO LO STESSO CIELO",
+        title: "Anche quando siamo lontani",
+        text: "La distanza non cambia mai quello che provo per te: basta alzare lo sguardo per sentirci vicini in qualsiasi momento."
+      },
+      {
+        day: 19,
+        badge: "🎄 19 DICEMBRE • SINCERITÀ",
+        title: "Grazie di esserci",
+        text: "Grazie per come sei, per la tua dolcezza, per la tua forza e per il modo in cui riesci a rendere migliore tutto quello che tocchi."
+      },
+      {
+        day: 20,
+        badge: "❄️ 20 DICEMBRE • VICINANZA",
+        title: "Il tuo punto fermo",
+        text: "Nei giorni belli e in quelli più difficili, ricordati che qui hai un punto fermo che non si sposta: io ci sono e ci sarò sempre per te."
+      },
+      {
+        day: 21,
+        badge: "✨ 21 DICEMBRE • INVERNO",
+        title: "Il giorno più corto dell'anno",
+        text: "Anche nelle giornate più corte e fredde dell'anno, tu resti la luce che scalda tutto."
+      },
+      {
+        day: 22,
+        badge: "🎄 22 DICEMBRE • DESIDERIO",
+        title: "Tutto quello che ci aspetta",
+        text: "Spero che nei prossimi mesi riusciremo a prenderci tutte le soddisfazioni, i viaggi e i momenti belli che meritiamo insieme."
+      },
+      {
+        day: 23,
+        badge: "🎁 23 DICEMBRE • QUASI CI SIAMO",
+        title: "Manca pochissimo",
+        text: "Domani si apre l'ultima casella: preparati perché questo percorso sta per arrivare al suo giorno più bello."
+      },
+      {
+        day: 24,
+        badge: "🎄 24 DICEMBRE • BUON NATALE",
+        title: "Buon Natale, amore mio",
+        text: "Siamo arrivati all'ultima casella di questo calendario, ma è solo un piccolo assaggio di tutto quello che voglio darti e vivere con te. Ti auguro un Natale pieno di serenità, sorrisi e amore.",
+        quote: "«Sei una donna straordinaria, e averti accanto è il regalo più grande che potessi desiderare.»"
+      }
+    ];
+
+    let currentIndex = 0;
+    let kissCount = parseInt(localStorage.getItem('advent_kisses') || '0', 10);
+
+    // Minigioco Acchiappa il gatto (alternanza 🐈‍⬛ e 🐈)
+    let catchTimer = null;
+    let catchMoveTimer = null;
+    let catchScore = 0;
+    let catchTimeLeft = 15;
+    let catchActive = false;
+    let catTurn = 0;
+    const catEmojis = ["🐈‍⬛", "🐈"];
+
+    function stopCatchGame() {
+      catchActive = false;
+      clearInterval(catchTimer);
+      clearInterval(catchMoveTimer);
+      catchTimer = null;
+      catchMoveTimer = null;
+    }
+
+    function moveCatRandomly() {
+      const arena = document.getElementById('catch-arena');
+      const target = document.getElementById('catch-target');
+      if (!arena || !target) return;
+
+      const maxX = Math.max(8, arena.clientWidth - target.clientWidth - 8);
+      const maxY = Math.max(8, arena.clientHeight - target.clientHeight - 8);
+
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      target.textContent = catEmojis[catTurn % 2];
+      catTurn += 1;
+      target.style.left = `${x}px`;
+      target.style.top = `${y}px`;
+    }
+
+    window.startCatchGame = function() {
+      stopCatchGame();
+      catchScore = 0;
+      catchTimeLeft = 15;
+      catchActive = true;
+      catTurn = 0;
+
+      const scoreEl = document.getElementById('catch-score');
+      const timeEl = document.getElementById('catch-time');
+      const resultEl = document.getElementById('catch-result');
+      const target = document.getElementById('catch-target');
+      const startBtn = document.getElementById('catch-start-btn');
+
+      if (scoreEl) scoreEl.textContent = `Punti: 0`;
+      if (timeEl) timeEl.textContent = `Tempo: 15s`;
+      if (resultEl) resultEl.textContent = `Acchiappali al volo!`;
+      if (startBtn) startBtn.textContent = `In corso...`;
+
+      if (target) {
+        target.style.display = 'flex';
+        moveCatRandomly();
+        target.onpointerdown = (e) => {
+          e.preventDefault();
+          if (!catchActive) return;
+          catchScore += 1;
+          if (scoreEl) scoreEl.textContent = `Punti: ${catchScore}`;
+          moveCatRandomly();
+        };
+      }
+
+      catchMoveTimer = setInterval(() => {
+        if (catchActive) moveCatRandomly();
+      }, 750);
+
+      catchTimer = setInterval(() => {
+        catchTimeLeft -= 1;
+        if (timeEl) timeEl.textContent = `Tempo: ${catchTimeLeft}s`;
+        if (catchTimeLeft <= 0) {
+          stopCatchGame();
+          if (target) target.style.display = 'none';
+          if (startBtn) startBtn.textContent = `Gioca ancora 🐾`;
+          if (resultEl) {
+            resultEl.textContent = `Tempo scaduto! Hai acchiappato ${catchScore} ${catchScore === 1 ? 'gatto' : 'gatti'}!`;
+          }
         }
-    </script>
+      }, 1000);
+    };
+
+    window.openCatchModal = function() {
+      stopCatchGame();
+      const target = document.getElementById('catch-target');
+      const scoreEl = document.getElementById('catch-score');
+      const timeEl = document.getElementById('catch-time');
+      const resultEl = document.getElementById('catch-result');
+      const startBtn = document.getElementById('catch-start-btn');
+
+      if (target) target.style.display = 'none';
+      if (scoreEl) scoreEl.textContent = 'Punti: 0';
+      if (timeEl) timeEl.textContent = 'Tempo: 15s';
+      if (resultEl) resultEl.textContent = '';
+      if (startBtn) startBtn.textContent = 'Avvia minigioco 🐾';
+
+      document.getElementById('catch-modal').classList.add('open');
+    };
+
+    window.openMoonModal = function() {
+      document.getElementById('moon-modal').classList.add('open');
+    };
+
+    window.changeSunset = function(step) {
+      sunsetIndex = (sunsetIndex + step + sunsetPhotos.length) % sunsetPhotos.length;
+      const imgEl = document.getElementById('sunset-photo');
+      const counterEl = document.getElementById('sunset-counter');
+      if (imgEl) imgEl.src = sunsetPhotos[sunsetIndex];
+      if (counterEl) counterEl.textContent = `${sunsetIndex + 1} / ${sunsetPhotos.length}`;
+    };
+
+    window.openSunsetModal = function() {
+      sunsetIndex = 0;
+      const imgEl = document.getElementById('sunset-photo');
+      const counterEl = document.getElementById('sunset-counter');
+      if (imgEl) imgEl.src = sunsetPhotos[0];
+      if (counterEl) counterEl.textContent = `1 / ${sunsetPhotos.length}`;
+      document.getElementById('sunset-modal').classList.add('open');
+    };
+
+    const viewport = document.getElementById('card-viewport');
+    const progressFill = document.getElementById('progress-fill');
+    const dotsBar = document.getElementById('dots-bar');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    function getUnlockedMaxDay() {
+      if (PREVIEW_MODE) return 24;
+      const now = new Date();
+      if (now.getMonth() === 11) return Math.min(now.getDate(), 24);
+      return 0;
+    }
+
+    function getTodayDay() {
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() <= 24) return now.getDate();
+      return 1;
+    }
+
+    function isDayUnlocked(day) {
+      if (day === 0) return true;
+      return day <= getUnlockedMaxDay();
+    }
+
+    function renderDots() {
+      dotsBar.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const d = document.createElement('span');
+        d.className = 'dot' + (idx === currentIndex ? ' active' : '');
+        dotsBar.appendChild(d);
+      });
+    }
+
+    function renderSlide() {
+      stopCatchGame();
+      const slide = slides[currentIndex];
+      const unlocked = isDayUnlocked(slide.day);
+
+      progressFill.style.width = `${(currentIndex / 24) * 100}%`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+      renderDots();
+
+      if (!unlocked) {
+        viewport.innerHTML = `
+          <div class="slide-card">
+            <span class="badge">${slide.badge}</span>
+            <div class="locked-screen">
+              <div class="locked-icon">🔒</div>
+              <h2 class="slide-title">Casella ancora chiusa</h2>
+              <p class="slide-text">Questa sorpresa si sbloccherà il <strong>${slide.day} Dicembre</strong>.</p>
+            </div>
+            <div class="card-footer">
+              <span>Giorno ${slide.day} di 24</span>
+              <span>🎄 Dicembre</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const catFile = slide.day > 0 ? randomCatFiles[slide.day - 1] : null;
+
+      let secretTriggerHTML = '';
+      if (slide.day === CATCH_GAME_DAY) {
+        secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openCatchModal()" aria-label="Apri minigioco">🐈</button>`;
+      } else if (slide.day === MOON_DAY) {
+        secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openMoonModal()" aria-label="Guarda la luna">🌕</button>`;
+      } else if (slide.day === SUNSET_DAY) {
+        secretTriggerHTML = `<button class="secret-emoji-btn" onclick="openSunsetModal()" aria-label="Guarda i tramonti">🌅</button>`;
+      }
+
+      const catBottomRightHTML = catFile
+        ? `<div class="bottom-right-cat-wrap">${secretTriggerHTML}<img class="bottom-right-cat" src="${catFile}" alt="Giorno ${slide.day}" /></div>`
+        : '';
+
+      const quoteBlock = slide.quote
+        ? `<div class="quote-box">${slide.quote}</div>`
+        : '';
+
+      viewport.innerHTML = `
+        <div class="slide-card">
+          <div>
+            <span class="badge">${slide.badge}</span>
+            <h1 class="slide-title">${slide.title}</h1>
+            <div class="divider"></div>
+            <p class="slide-text">${slide.text}</p>
+            ${quoteBlock}
+            ${slide.extraHTML || ''}
+            ${catBottomRightHTML}
+          </div>
+          <div class="card-footer">
+            <span>${slide.day === 0 ? 'Inizio' : `Giorno ${slide.day} di 24`}</span>
+            <span>🎄 Dicembre</span>
+          </div>
+        </div>
+      `;
+
+      const kissEl = document.getElementById('kiss-count');
+      if (kissEl) kissEl.textContent = `${kissCount} 💋`;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentIndex = index;
+      renderSlide();
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    document.getElementById('today-btn').addEventListener('click', () => {
+      goToSlide(getTodayDay());
+    });
+
+    let touchStartX = 0;
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    window.addKiss = function() {
+      kissCount += 1;
+      localStorage.setItem('advent_kisses', kissCount);
+      const kissEl = document.getElementById('kiss-count');
+      if (kissEl) kissEl.textContent = `${kissCount} 💋`;
+    };
+
+    // Gestione chiusura modali
+    const mapModal = document.getElementById('map-modal');
+    const catchModal = document.getElementById('catch-modal');
+    const moonModal = document.getElementById('moon-modal');
+    const sunsetModal = document.getElementById('sunset-modal');
+    const catsGrid = document.getElementById('cats-grid');
+
+    function buildCatsGrid() {
+      catsGrid.innerHTML = '';
+      const today = getTodayDay();
+
+      for (let day = 1; day <= 24; day++) {
+        const btn = document.createElement('button');
+        const unlocked = isDayUnlocked(day);
+        btn.className = 'cat-btn'
+          + (day === today ? ' today' : '')
+          + (!unlocked ? ' locked' : '');
+        btn.setAttribute('aria-label', `Giorno ${day}`);
+
+        const idx = day - 1;
+        const col = idx % 5;
+        const row = Math.floor(idx / 5);
+        btn.style.backgroundPosition = `${(col * 100) / 4}% ${(row * 100) / 4}%`;
+
+        btn.addEventListener('click', () => {
+          mapModal.classList.remove('open');
+          goToSlide(day);
+        });
+
+        catsGrid.appendChild(btn);
+      }
+    }
+
+    document.getElementById('open-map-btn').addEventListener('click', () => {
+      buildCatsGrid();
+      mapModal.classList.add('open');
+    });
+
+    document.getElementById('close-map-btn').addEventListener('click', () => {
+      mapModal.classList.remove('open');
+    });
+
+    document.getElementById('back-cover-btn').addEventListener('click', () => {
+      mapModal.classList.remove('open');
+      goToSlide(0);
+    });
+
+    document.getElementById('close-catch-btn').addEventListener('click', () => {
+      stopCatchGame();
+      catchModal.classList.remove('open');
+    });
+
+    document.getElementById('close-moon-btn').addEventListener('click', () => {
+      moonModal.classList.remove('open');
+    });
+
+    document.getElementById('close-moon-bottom-btn').addEventListener('click', () => {
+      moonModal.classList.remove('open');
+    });
+
+    document.getElementById('close-sunset-btn').addEventListener('click', () => {
+      sunsetModal.classList.remove('open');
+    });
+
+    document.getElementById('close-sunset-bottom-btn').addEventListener('click', () => {
+      sunsetModal.classList.remove('open');
+    });
+
+    [mapModal, catchModal, moonModal, sunsetModal].forEach((m) => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) {
+          if (m === catchModal) stopCatchGame();
+          m.classList.remove('open');
+        }
+      });
+    });
+
+    // Effetto neve
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 55; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        d: Math.random() * 0.85 + 0.35
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        ctx.fillStyle = 'rgba(255, 248, 240, 0.65)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += Math.sin(f.y * 0.015) * 0.4;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    const snowBtn = document.getElementById('snow-btn');
+    snowBtn.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      canvas.classList.toggle('off', !snowEnabled);
+      snowBtn.textContent = snowEnabled ? 'Neve: ON' : 'Neve: OFF';
+    });
+
+    renderSlide();
+  </script>
 </body>
 </html>
